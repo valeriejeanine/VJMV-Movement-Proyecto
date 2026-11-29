@@ -179,8 +179,7 @@
         N'Pure White',
         15.00,
         60,
-        N'https://www.aybl.com/cdn/shop/products/trio-image-comp_f6564003-1a60-41c6-8d0a-67d8bf6ca5af.jpg?v=169158518
-        5&width=800',
+        N'https://www.aybl.com/cdn/shop/products/trio-image-comp_f6564003-1a60-41c6-8d0a-67d8bf6ca5af.jpg?v=1691585185&width=800',
         1
     ),
     -- Producto 6: Shorts Deportivos
@@ -431,9 +430,42 @@
         SELECT @@ROWCOUNT AS FilasAfectadas;
     END;
     GO
-
  -- =================================================================================================
-    -- SECCIÓN 7: COMPROBACIÓN INMEDIATA DEL SCRIPT (CONSULTAS DE PRUEBA)
+    -- SECCIÓN 7: CAMBIOS A LAS TABLAS, ACEPTE GENERO HOMBRE Y GUARTE STOCK POR TALLA DIFERENTES 
+    -- =================================================================================================
+ -- =================================================================================================
+USE VJMV_Movement_DB;
+GO
+
+ALTER TABLE dbo.Productos
+DROP CONSTRAINT CK_Productos_Genero;
+GO
+
+ALTER TABLE dbo.Productos
+ADD CONSTRAINT CK_Productos_Genero CHECK (Genero IN (N'Mujer', N'Hombre', N'Unisex'));
+GO
+
+CREATE TABLE dbo.ProductoTallas
+(
+    Id         INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    IdProducto INT               NOT NULL,
+    Talla      NVARCHAR(10)      NOT NULL,
+    Stock      INT               NOT NULL DEFAULT 0,
+
+    FOREIGN KEY (IdProducto) REFERENCES dbo.Productos (Id) ON DELETE CASCADE,
+    UNIQUE (IdProducto, Talla),
+    CHECK (Talla IN (N'XS', N'S', N'M', N'L', N'XL', N'Unica')),
+    CHECK (Stock >= 0)
+);
+GO
+
+INSERT INTO dbo.ProductoTallas (IdProducto, Talla, Stock)
+SELECT Id, Talla, Stock
+FROM dbo.Productos
+WHERE Activo = 1;
+GO
+ -- =================================================================================================
+    -- SECCIÓN 8: COMPROBACIÓN INMEDIATA DEL SCRIPT (CONSULTAS DE PRUEBA)
     -- =================================================================================================
     PRINT '>> Comprobando catálogo cargado:';
     EXEC dbo.sp_ListarProductos;
@@ -441,3 +473,4 @@
     PRINT '>> Comprobando login con credenciales del Administrador:';
     EXEC dbo.sp_ValidarLogin @Correo = N'admin@vjmvmovement.com', @Clave = N'Admin2026*';
     GO
+
