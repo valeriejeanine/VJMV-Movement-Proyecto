@@ -1,0 +1,6 @@
+@VJMV_Movement_APi_HostAddress = http://localhost:5063
+
+GET {{VJMV_Movement_APi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
