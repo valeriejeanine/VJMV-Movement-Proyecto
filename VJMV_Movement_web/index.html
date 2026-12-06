@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VJMV MOVEMENT | Built to Move</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <!-- Encabezado  -->
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <div class="marca">
+                <div class="logo-espacio" title="logo oficial">
+                    <img
+                        id="logo-marca"
+                        src="resourses/logoVJMV.jpg"
+                        alt="Logo VJMV MOVEMENT"
+                        onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+                    >
+                    <span class="logo-placeholder" hidden>VM</span>
+                </div>
+                <div>
+                    <h1>VJMV MOVEMENT</h1>
+                    <p class="eslogan">BUILT TO MOVE &bull; ACTIVEWEAR</p>
+                </div>
+            </div>
+
+            <div class="barra-usuario" id="barra-usuario" hidden>
+                <!-- Navegación exclusiva para Administrador -->
+                <nav class="navegacion" id="nav-admin" aria-label="Secciones de administración" hidden>
+                    <button type="button" id="nav-catalogo-admin" class="boton-nav-activo">Catálogo</button>
+                    <button type="button" id="nav-gestion" class="boton-nav">Gestión</button>
+                </nav>
+
+                <!-- Indicador para Usuario / Cliente -->
+                <div id="info-nav-cliente" class="nav-cliente-badge" hidden>
+                    <span>Tienda Oficial</span>
+                </div>
+
+                <div class="perfil-sesion">
+                    <span id="usuario-activo" class="usuario-etiqueta"></span>
+                    <button type="button" id="boton-cerrar-sesion" class="boton-salir">cerrar sesión</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Banner dinámico de mensajes -->
+        <p id="mensaje" class="mensaje" role="alert" hidden></p>
+
+        <!-- ═══════════════ VISTA 1: INICIO DE SESIÓN ═══════════════ -->
+        <section id="vista-login" class="login-contenedor">
+            <div class="tarjeta tarjeta-login">
+                <div class="login-cabecera">
+                    <div class="logo-espacio logo-espacio-grande">
+                        <img
+                            src="resourses/LogoVJMV.jpg"
+                            alt="Logo VJMV MOVEMENT"
+                            onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+                        >
+                        <span class="logo-placeholder" hidden>VM</span>
+                    </div>
+                    <h2>Iniciar sesión</h2>
+                    <p class="subtitulo">Ingresa con tu cuenta para continuar.</p>
+                </div>
+
+                <form id="formulario-login" class="formulario-login">
+                    <label>
+                        Correo electrónico
+                        <input
+                            type="email"
+                            name="correo"
+                            required
+                            maxlength="120"
+                            placeholder="Correo electrónico*"
+                            autocomplete="username"
+                        >
+                    </label>
+
+                    <label>
+                        Contraseña
+                        <input
+                            type="password"
+                            name="clave"
+                            required
+                            minlength="8"
+                            maxlength="75"
+                            placeholder="••••••••"
+                        >
+                    </label>
+
+                    <button type="submit" id="boton-login" class="boton-primario boton-ancho">
+                        Entrar
+                    </button>
+                </form>
+
+                <div class="ayuda-credenciales">
+                    <p><strong>Admin:</strong> admin@vjmvmovement.com / Admin2026*</p>
+                    <p><strong>Usuario:</strong> cliente@vjmvmovement.com / Quieroofertas2026*</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════ VISTA 2: APLICACIÓN AUTENTICADA ═══════════════ -->
+        <div id="vista-app" hidden>
+            <!-- Barra de filtros compartida (Búsqueda, Categoría, Sexo, Talla disponible) -->
+            <section class="tarjeta barra-filtros">
+                <label>
+                    Buscar prenda
+                    <input type="search" id="filtro-texto" placeholder="Ej. Seamless, Leggings, Negro...">
+                </label>
+
+                <label>
+                    Categoría
+                    <select id="filtro-categoria">
+                        <option value="">Todas</option>
+                        <option value="Leggings">Leggings</option>
+                        <option value="Tops">Tops</option>
+                        <option value="T-shirt">Suéteres deportivos</option>
+                        <option value="Conjuntos">Conjuntos</option>
+                        <option value="Shorts">Shorts</option>
+                        <option value="Mochilas">Mochilas</option>
+                        <option value="Medias">Medias</option>
+                        <option value="Tenis deportivos">Tenis deportivos</option>
+						<option value="Joggers">Joggers</option>
+						<option value="Sudaderas">Sudaderas</option>
+						<option value="Faldas deportivas">Faldas deportivas</option>
+						<option value="Tops de manga larga">Tops de manga larga</option>
+						<option value="Camisetas">Camisetas</option>
+                        
+                    </select>
+                </label>
+
+                <label>
+                    Sexo / Género
+                    <select id="filtro-genero">
+                        <option value="">Todos</option>
+                        <option value="Mujer">Mujer</option>
+                        <option value="Hombre">Hombre</option>
+                        <option value="Unisex">Unisex</option>
+                    </select>
+                </label>
+
+                <label>
+                    Talla disponible
+                    <select id="filtro-talla">
+                        <option value="">Todas</option>
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="Unica">Talla Única</option>
+                    </select>
+                </label>
+            </section>
+
+            <!-- FLUJO A: PANEL DE USUARIO (CATÁLOGO + CARRITO) -->
+            <div id="panel-cliente" hidden>
+                <div class="tienda-layout">
+                    <!-- Catálogo de productos -->
+                    <section>
+                        <div class="cabecera-seccion">
+                            <h2>Catálogo Deportivo</h2>
+                            <span id="contador-resultados" class="texto-suave"></span>
+                        </div>
+                        <div id="grid-catalogo-cliente" class="catalogo-grid"></div>
+                    </section>
+
+                    <!-- Carrito de compras -->
+                    <aside class="tarjeta carrito-panel" aria-label="Carrito de compras">
+                        <div class="carrito-cabecera">
+                            <h2>Mi Carrito</h2>
+                            <span id="carrito-cantidad-badge" class="badge-carrito">0</span>
+                        </div>
+
+                        <div id="lista-carrito" class="carrito-lista"></div>
+
+                        <div class="carrito-resumen">
+                            <div class="linea-total">
+                                <span>Subtotal</span>
+                                <strong id="carrito-subtotal">$0.00</strong>
+                            </div>
+                            <div class="linea-total">
+                                <span>ITBMS (7%)</span>
+                                <strong id="carrito-impuesto">$0.00</strong>
+                            </div>
+                            <div class="linea-total total-final">
+                                <span>Total de la compra</span>
+                                <strong id="carrito-total">$0.00</strong>
+                            </div>
+
+                            <div class="carrito-acciones">
+                                <button type="button" id="boton-finalizar-compra" class="boton-primario boton-ancho" disabled>
+                                    Finalizar compra
+                                </button>
+                                <button type="button" id="boton-vaciar-carrito" class="boton-secundario boton-ancho" disabled>
+                                    Vaciar carrito
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ────────── FLUJO B: PANEL DE ADMINISTRADOR (MÉTRICAS + CRUD) ────────── -->
+            <div id="panel-admin" hidden>
+                <!-- Métricas de inventario -->
+                <section class="resumen-grid" aria-label="Resumen de inventario">
+                    <article class="tarjeta-metrica">
+                        <span class="metrica-titulo">Productos activos</span>
+                        <strong id="metrica-total" class="metrica-valor">0</strong>
+                    </article>
+                    <article class="tarjeta-metrica">
+                        <span class="metrica-titulo">Unidades en stock</span>
+                        <strong id="metrica-stock" class="metrica-valor">0</strong>
+                    </article>
+                    <article class="tarjeta-metrica">
+                        <span class="metrica-titulo">Valor de inventario</span>
+                        <strong id="metrica-valor" class="metrica-valor">$0.00</strong>
+                    </article>
+                </section>
+
+                <!-- Vista visual de catálogo para Admin -->
+                <section id="seccion-catalogo-admin">
+                    <div class="cabecera-seccion">
+                        <h2>Colección Deportiva (Vista Admin)</h2>
+                        <button type="button" id="boton-ir-nuevo" class="boton-primario">+ Nueva prenda</button>
+                    </div>
+
+                    <div id="grid-catalogo-admin" class="catalogo-grid"></div>
+                </section>
+
+                <!-- Sección de Gestión CRUD -->
+                <div id="seccion-gestion" hidden>
+                    <section class="tarjeta">
+                        <div class="cabecera-formulario">
+                            <h2 id="titulo-formulario">Nuevo producto</h2>
+                            <span class="etiqueta-modo" id="etiqueta-modo">Modo creación</span>
+                        </div>
+
+                        <form id="formulario-producto" class="formulario">
+                            <label class="campo-doble">
+                                Nombre del producto
+                                <input name="nombre" required maxlength="120" placeholder="Ej. Balance V2 Seamless Leggings">
+                            </label>
+
+                            <label>
+                                Categoría
+                                <select name="categoria" required>
+                                    <option value="">Todas</option>
+                                    <option value="Leggings">Leggings</option>
+                                    <option value="Tops">Tops</option>
+                                    <option value="T-shirt">Suéteres deportivos</option>
+                                    <option value="Conjuntos">Conjuntos</option>
+                                    <option value="Shorts">Shorts</option>
+                                    <option value="Mochilas">Mochilas</option>
+                                    <option value="Medias">Medias</option>
+                                    <option value="Tenis deportivos">Tenis deportivos</option>
+									<option value="Joggers">Joggers</option>
+									<option value="Sudaderas">Sudaderas</option>
+									<option value="Faldas deportivas">Faldas deportivas</option>
+									<option value="Tops de manga larga">Tops de manga larga</option>
+									<option value="Camisetas">Camisetas</option>
+									
+                                </select>
+                            </label>
+
+                            <label>
+                                Sexo / Género
+                                <select name="genero" required>
+                                        <option value="">Todos</option>
+                                        <option value="Mujer">Mujer</option>
+                                        <option value="Hombre">Hombre</option>
+                                        <option value="Unisex">Unisex</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                Color
+                                <input name="color" required maxlength="40" placeholder="Ej. Speckle Black">
+                            </label>
+
+                            <label>
+                                Precio (USD)
+                                <input type="number" name="precio" required min="0.01" step="0.01" placeholder="42.00">
+                            </label>
+
+                            <label class="campo-doble">
+                                URL de imagen
+                                <input type="url" name="imagenUrl" required maxlength="500" placeholder="https://...">
+                            </label>
+
+                            <!-- Stock individual por cada talla -->
+                            <div class="campo-completo grupo-stock-tallas">
+                                <div class="grupo-stock-cabecera">
+                                    <span>Stock disponible por talla</span>
+                                    <small id="resumen-stock-formulario" class="texto-suave">Total: 0 unidades</small>
+                                </div>
+
+                                <div class="grid-tallas-inputs">
+                                    <label>
+                                        Talla XS
+                                        <input type="number" name="stock_XS" min="0" step="1" value="0">
+                                    </label>
+                                    <label>
+                                        Talla S
+                                        <input type="number" name="stock_S" min="0" step="1" value="0">
+                                    </label>
+                                    <label>
+                                        Talla M
+                                        <input type="number" name="stock_M" min="0" step="1" value="0">
+                                    </label>
+                                    <label>
+                                        Talla L
+                                        <input type="number" name="stock_L" min="0" step="1" value="0">
+                                    </label>
+                                    <label>
+                                        Talla XL
+                                        <input type="number" name="stock_XL" min="0" step="1" value="0">
+                                    </label>
+                                    <label>
+                                        Talla Única
+                                        <input type="number" name="stock_Unica" min="0" step="1" value="0">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <label class="campo-completo">
+                                Descripción
+                                <textarea name="descripcion" rows="2" maxlength="400" placeholder="Detalles de tejido, ajuste o soporte..."></textarea>
+                            </label>
+
+                            <div class="acciones-formulario">
+                                <button type="submit" id="boton-guardar" class="boton-primario">Guardar producto</button>
+                                <button type="button" id="boton-cancelar" class="boton-secundario" hidden>Cancelar edición</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="tarjeta">
+                        <h2>Inventario registrado</h2>
+
+                        <div class="tabla-contenedor">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Prenda</th>
+                                        <th>Categoría</th>
+                                        <th>Sexo</th>
+                                        <th>Tallas y stock</th>
+                                        <th>Color</th>
+                                        <th class="numero">Precio</th>
+                                        <th class="numero">Stock total</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpo-tabla"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>VJMV MOVEMENT &copy; 2026 &mdash; Built to Move</p>
+    </footer>
+</body>
+</html>
